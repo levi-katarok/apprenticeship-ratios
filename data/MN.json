@@ -2,33 +2,16 @@
   "state": "MN",
   "stateName": "Minnesota",
   "agencyType": "SAA",
-  "agencyTypeDescription": "State Apprenticeship Agency — state administers its own apprenticeship program",
-  "hasPublicWorksRequirement": false,
-  "requirement": null,
-  "iraFederalRequirement": {
-    "applies": true,
-    "ratioDescription": "15% apprentice labor hours on IRA/IIJA-funded clean energy projects over $1 million",
-    "ratioValue": "15%",
-    "projectThreshold": "$1,000,000",
-    "statute": "Inflation Reduction Act of 2022, 26 USC 45(b)(8)",
-    "statuteUrl": "https://www.irs.gov/credits-deductions/prevailing-wage-and-apprenticeship-requirements",
-    "notes": "Federal requirement for enhanced clean energy tax credits. Applies nationwide regardless of state law. Began 2023, percentage increases over time.",
-    "effectiveDate": "2023-01-01",
-    "escalation": [
-      {
-        "year": 2023,
-        "percentage": "10%"
-      },
-      {
-        "year": 2024,
-        "percentage": "12.5%"
-      },
-      {
-        "year": 2025,
-        "percentage": "15%"
-      }
-    ]
+  "agencyUrl": "https://www.apprenticeship.gov/partner-finder/profile?id=partner-salesforce-saa_0013d00000BevXIAAZ",
+  "hasGuidance": true,
+  "requirement": {
+    "requirementType": "Site supervision",
+    "ratioValue": "1:1, then 1:3",
+    "projectThreshold": "Construction and hazardous work",
+    "ratioDescription": "Minnesota’s standard construction ratio allows one apprentice with the first journeyworker and another for each additional three journeyworkers at the site. Look for approved exceptions by program.",
+    "statute": "Minnesota apprenticeship ratios",
+    "statuteUrl": "https://www.dli.mn.gov/business/workforce/apprenticeship-ratios",
+    "lastChecked": "2026-12-29"
   },
-  "sourceUrls": [],
-  "lastVerified": "2026-02-06"
+  "lastVerified": "2026-12-29"
 }

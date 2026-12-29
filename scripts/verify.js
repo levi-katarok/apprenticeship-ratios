@@ -135,16 +135,16 @@ function validateStateFile(stateCode, indexEntry) {
     issues.push('Missing stateName');
   }
 
-  if (!['SAA', 'OA'].includes(data.agencyType)) {
+  if (!['SAA', 'OA', 'OA/SAA'].includes(data.agencyType)) {
     issues.push(`Invalid agencyType: ${data.agencyType}`);
   }
 
-  if (typeof data.hasPublicWorksRequirement !== 'boolean') {
-    issues.push('Missing or invalid hasPublicWorksRequirement');
+  if (typeof data.hasGuidance !== 'boolean') {
+    issues.push('Missing or invalid hasGuidance');
   }
 
   // If has requirement, validate requirement object
-  if (data.hasPublicWorksRequirement && data.requirement) {
+  if (data.hasGuidance && data.requirement) {
     const req = data.requirement;
     if (!req.requirementType) issues.push('Missing requirement.requirementType');
     if (!req.ratioDescription) issues.push('Missing requirement.ratioDescription');
@@ -155,10 +155,11 @@ function validateStateFile(stateCode, indexEntry) {
     }
   }
 
-  if (data.hasPublicWorksRequirement && !data.requirement) {
-    issues.push('hasPublicWorksRequirement is true but no requirement object');
+  if (data.hasGuidance && !data.requirement) {
+    issues.push('hasGuidance is true but no requirement object');
   }
 
+  if (!data.agencyUrl?.startsWith('https://www.apprenticeship.gov/')) issues.push('Missing registration authority');
   if (!data.lastVerified) {
     issues.push('Missing lastVerified date');
   }
@@ -175,7 +176,7 @@ function validateStateFile(stateCode, indexEntry) {
     pass(`${stateCode}.json structure is valid`);
   }
 
-  return { issues: issues.length, hasReq: data.hasPublicWorksRequirement };
+  return { issues: issues.length, hasReq: data.hasGuidance };
 }
 
 function validateSearchIndex() {

@@ -2,33 +2,16 @@
   "state": "MD",
   "stateName": "Maryland",
   "agencyType": "SAA",
-  "agencyTypeDescription": "State Apprenticeship Agency — state administers its own apprenticeship program",
-  "hasPublicWorksRequirement": false,
-  "requirement": null,
-  "iraFederalRequirement": {
-    "applies": true,
-    "ratioDescription": "15% apprentice labor hours on IRA/IIJA-funded clean energy projects over $1 million",
-    "ratioValue": "15%",
-    "projectThreshold": "$1,000,000",
-    "statute": "Inflation Reduction Act of 2022, 26 USC 45(b)(8)",
-    "statuteUrl": "https://www.irs.gov/credits-deductions/prevailing-wage-and-apprenticeship-requirements",
-    "notes": "Federal requirement for enhanced clean energy tax credits. Applies nationwide regardless of state law. Began 2023, percentage increases over time.",
-    "effectiveDate": "2023-01-01",
-    "escalation": [
-      {
-        "year": 2023,
-        "percentage": "10%"
-      },
-      {
-        "year": 2024,
-        "percentage": "12.5%"
-      },
-      {
-        "year": 2025,
-        "percentage": "15%"
-      }
-    ]
+  "agencyUrl": "https://www.apprenticeship.gov/partner-finder/profile?id=partner-salesforce-saa_0013d00000BevlaAAB",
+  "hasGuidance": true,
+  "requirement": {
+    "requirementType": "Training contributions",
+    "ratioValue": "Check fund obligations",
+    "projectThreshold": "Covered public works contracts",
+    "ratioDescription": "Check whether your contract or subcontract requires a contribution. Maryland lists three ways to comply, through a registered program, a sponsoring organization or the state fund.",
+    "statute": "Maryland apprenticeship and training fund",
+    "statuteUrl": "https://www.labor.maryland.gov/employment/apprfund/",
+    "lastChecked": "2026-12-29"
   },
-  "sourceUrls": [],
-  "lastVerified": "2026-02-06"
+  "lastVerified": "2026-12-29"
 }

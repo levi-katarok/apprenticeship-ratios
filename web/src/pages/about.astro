@@ -1,4 +1,6 @@
 ---
+import BidTools from '../components/BidTools.astro';
+import Federal from '../components/Federal.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -20,36 +22,13 @@ import Layout from '../layouts/Layout.astro';
 
       <h2 class="font-serif text-xl text-stone-900 mt-8 mb-4">What are apprenticeship ratios?</h2>
       <p class="text-stone-700 leading-relaxed mb-6">
-        Many states require contractors on public works projects to employ apprentices
-        at specific ratios relative to journeyman workers. These requirements help develop
-        a skilled construction workforce while ensuring quality on publicly funded projects.
-        Requirements vary significantly by state — from specific apprentice-to-journeyman
-        ratios (e.g., 1 apprentice per 5 journeyman in California) to percentage-based
-        utilization targets (e.g., 15% apprentice hours in Washington).
+        A supervision ratio limits how many apprentices can work with a journeyworker. An hours target measures how much work apprentices perform. Check both when planning your crew.
       </p>
-
-      <h2 class="font-serif text-xl text-stone-900 mt-8 mb-4">Federal IRA requirement</h2>
+      <Federal />
+      <h2 class="font-serif text-xl text-stone-900 mt-8 mb-4">What each page covers</h2>
       <p class="text-stone-700 leading-relaxed mb-6">
-        The Inflation Reduction Act of 2022 established a nationwide apprenticeship requirement
-        for projects seeking enhanced clean energy tax credits. Projects over $1 million must
-        use 15% apprentice labor hours. This applies in all states regardless of state law.
+        We use the federal apprenticeship directory for registration authorities and list state rules where we have a source. A state may have a State Apprenticeship Agency, a federal Office of Apprenticeship, or both. Contact the listed office when the guide does not cover your trade or project.
       </p>
-
-      <h2 class="font-serif text-xl text-stone-900 mt-8 mb-4">Data sources</h2>
-      <p class="text-stone-700 leading-relaxed mb-6">
-        Data is compiled from state statutes, administrative codes, and state apprenticeship
-        agency websites. Each state page includes source URLs for verification. Data is
-        manually curated and periodically verified.
-      </p>
-
-      <h2 class="font-serif text-xl text-stone-900 mt-8 mb-4">SAA vs. OA states</h2>
-      <p class="text-stone-700 leading-relaxed mb-6">
-        States are classified as either <strong>SAA</strong> (State Apprenticeship Agency) states,
-        which run their own apprenticeship programs, or <strong>OA</strong> (Office of Apprenticeship)
-        states, where the federal Department of Labor manages apprenticeship programs. About 30
-        states operate their own programs.
-      </p>
-
       <h2 class="font-serif text-xl text-stone-900 mt-8 mb-4">Disclaimer</h2>
       <p class="text-stone-600 text-sm leading-relaxed">
         This is an unofficial resource. Always verify requirements with your state
@@ -58,4 +37,5 @@ import Layout from '../layouts/Layout.astro';
       </p>
     </div>
   </article>
+  <BidTools />
 </Layout>

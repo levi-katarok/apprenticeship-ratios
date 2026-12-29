@@ -37,7 +37,7 @@ function buildIndex() {
       text: `${stateName} (${stateCode})`,
       state: stateCode,
       stateName,
-      hasRequirement: data.hasPublicWorksRequirement,
+      hasGuidance: data.hasGuidance,
       agencyType: data.agencyType,
       ratioValue: data.requirement?.ratioValue || null,
       url: `/state/${stateCode.toLowerCase()}/`
@@ -47,7 +47,7 @@ function buildIndex() {
   entries.sort((a, b) => a.text.localeCompare(b.text));
 
   console.log(`Built search index with ${entries.length} entries`);
-  console.log(`  - States with requirements: ${entries.filter(e => e.hasRequirement).length}`);
+  console.log(`  - States with guidance: ${entries.filter(e => e.hasGuidance).length}`);
 
   writeFileSync(OUTPUT_FILE, JSON.stringify(entries));
   console.log(`Saved to ${OUTPUT_FILE}`);

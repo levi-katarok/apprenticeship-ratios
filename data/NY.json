@@ -2,53 +2,16 @@
   "state": "NY",
   "stateName": "New York",
   "agencyType": "SAA",
-  "agencyTypeDescription": "State Apprenticeship Agency — state administers its own apprenticeship program",
-  "hasPublicWorksRequirement": true,
+  "agencyUrl": "https://www.apprenticeship.gov/partner-finder/profile?id=partner-salesforce-saa_0013d00000BevlgAAB",
+  "hasGuidance": true,
   "requirement": {
-    "requirementType": "utilization",
-    "ratioDescription": "Apprentice utilization requirements on public works projects",
-    "ratioValue": "Per program standards",
-    "projectThreshold": "$0",
-    "projectThresholdValue": 0,
-    "statute": "New York Labor Law Article 8, Section 220",
-    "statuteUrl": "https://www.nysenate.gov/legislation/laws/LAB/220",
-    "exemptions": [
-      "Small maintenance/repair projects",
-      "Emergency work"
-    ],
-    "tradeSpecificRatios": [],
-    "notes": "New York requires apprentice utilization on prevailing wage projects. Building trades councils often set specific ratios through collective bargaining.",
-    "penaltyDescription": "Penalties under prevailing wage law; potential debarment",
-    "enforcementAgency": "New York Department of Labor",
-    "enforcementUrl": "https://dol.ny.gov/apprenticeship"
+    "requirementType": "Trade supervision",
+    "ratioValue": "By occupation",
+    "projectThreshold": "Covered Article 8 work",
+    "ratioDescription": "Use the ratio in the apprenticeship training program for the occupation. Confirm each apprentice’s individual registration and check reciprocity for out-of-state programs.",
+    "statute": "New York Article 8 FAQ",
+    "statuteUrl": "https://dol.ny.gov/article-8-frequently-asked-questions",
+    "lastChecked": "2026-12-29"
   },
-  "iraFederalRequirement": {
-    "applies": true,
-    "ratioDescription": "15% apprentice labor hours on IRA/IIJA-funded clean energy projects over $1 million",
-    "ratioValue": "15%",
-    "projectThreshold": "$1,000,000",
-    "statute": "Inflation Reduction Act of 2022, 26 USC 45(b)(8)",
-    "statuteUrl": "https://www.irs.gov/credits-deductions/prevailing-wage-and-apprenticeship-requirements",
-    "notes": "Federal requirement for enhanced clean energy tax credits. Applies nationwide regardless of state law. Began 2023, percentage increases over time.",
-    "effectiveDate": "2023-01-01",
-    "escalation": [
-      {
-        "year": 2023,
-        "percentage": "10%"
-      },
-      {
-        "year": 2024,
-        "percentage": "12.5%"
-      },
-      {
-        "year": 2025,
-        "percentage": "15%"
-      }
-    ]
-  },
-  "sourceUrls": [
-    "https://www.nysenate.gov/legislation/laws/LAB/220",
-    "https://dol.ny.gov/apprenticeship"
-  ],
-  "lastVerified": "2026-02-06"
+  "lastVerified": "2026-12-29"
 }

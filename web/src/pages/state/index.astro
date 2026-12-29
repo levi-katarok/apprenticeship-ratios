@@ -1,4 +1,5 @@
 ---
+import BidTools from '../../components/BidTools.astro';
 import Layout from '../../layouts/Layout.astro';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -23,9 +24,10 @@ const description = 'Find the registration authority listed for each state and W
           <th scope="row" class="py-3 pr-4 font-medium">
             <a class="underline underline-offset-4" href={guide.url}>{guide.stateName}</a>
           </th>
-          <td class="py-3 text-stone-600">{guide.agencyType === 'SAA' ? 'State Apprenticeship Agency' : 'Office of Apprenticeship'}</td>
+          <td class="py-3 text-stone-600">{guide.agencyType === 'OA/SAA' ? 'State and federal offices' : guide.agencyType === 'SAA' ? 'State Apprenticeship Agency' : 'Office of Apprenticeship'}</td>
         </tr>
       ))}
     </tbody>
   </table>
+  <BidTools />
 </Layout>

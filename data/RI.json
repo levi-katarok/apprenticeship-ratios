@@ -2,33 +2,16 @@
   "state": "RI",
   "stateName": "Rhode Island",
   "agencyType": "SAA",
-  "agencyTypeDescription": "State Apprenticeship Agency — state administers its own apprenticeship program",
-  "hasPublicWorksRequirement": false,
-  "requirement": null,
-  "iraFederalRequirement": {
-    "applies": true,
-    "ratioDescription": "15% apprentice labor hours on IRA/IIJA-funded clean energy projects over $1 million",
-    "ratioValue": "15%",
-    "projectThreshold": "$1,000,000",
-    "statute": "Inflation Reduction Act of 2022, 26 USC 45(b)(8)",
-    "statuteUrl": "https://www.irs.gov/credits-deductions/prevailing-wage-and-apprenticeship-requirements",
-    "notes": "Federal requirement for enhanced clean energy tax credits. Applies nationwide regardless of state law. Began 2023, percentage increases over time.",
-    "effectiveDate": "2023-01-01",
-    "escalation": [
-      {
-        "year": 2023,
-        "percentage": "10%"
-      },
-      {
-        "year": 2024,
-        "percentage": "12.5%"
-      },
-      {
-        "year": 2025,
-        "percentage": "15%"
-      }
-    ]
+  "agencyUrl": "https://www.apprenticeship.gov/partner-finder/profile?id=partner-salesforce-saa_0013d00000BevXTAAZ",
+  "hasGuidance": true,
+  "requirement": {
+    "requirementType": "Apprentice employment",
+    "ratioValue": "By trade",
+    "projectThreshold": "State awards of $1 million or more",
+    "ratioDescription": "Covered general contractors and subcontractors must employ apprentices at the trade ratios approved by the state apprenticeship council. Check the statute for exceptions.",
+    "statute": "Rhode Island § 37-13-3.1",
+    "statuteUrl": "https://webserver.rilegislature.gov/statutes/title37/37-13/37-13-3.1.htm",
+    "lastChecked": "2026-12-29"
   },
-  "sourceUrls": [],
-  "lastVerified": "2026-02-06"
+  "lastVerified": "2026-12-29"
 }

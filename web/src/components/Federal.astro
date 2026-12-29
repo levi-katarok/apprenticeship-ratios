@@ -1,0 +1,10 @@
+---
+import federal from '../federal.json';
+---
+<section class="my-8 rounded-lg bg-stone-100 p-5 text-sm text-stone-700 leading-relaxed">
+  <h2 class="font-serif text-xl mb-2 text-stone-900">Federal clean energy tax credits</h2>
+  <p>{federal.ratioDescription}</p>
+  <p class="mt-2">{federal.notes}</p>
+  <a href={federal.statuteUrl} class="inline-block mt-3 underline underline-offset-4">IRS apprenticeship rules and exceptions</a>
+  <span class="ml-2 text-xs">Reviewed {federal.lastChecked}</span>
+</section>

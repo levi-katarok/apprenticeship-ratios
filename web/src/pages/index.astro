@@ -1,4 +1,6 @@
 ---
+import BidTools from '../components/BidTools.astro';
+import Federal from '../components/Federal.astro';
 import Layout from '../layouts/Layout.astro';
 import indexData from '../../../data/index.json';
 
@@ -9,13 +11,13 @@ const lastUpdated = new Date(indexData.lastUpdated).toLocaleDateString('en-US', 
   month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
 });
 
-const statesWithReq = states.filter(s => indexData.states[s]?.hasRequirement);
-const statesWithoutReq = states.filter(s => !indexData.states[s]?.hasRequirement);
+const statesWithReq = states.filter(s => indexData.states[s]?.hasGuidance);
+const statesWithoutReq = states.filter(s => !indexData.states[s]?.hasGuidance);
 ---
 
 <Layout title="Apprenticeship ratios by state" description="Look up apprenticeship ratios for public works in all 50 states and Washington, DC. Find state agency links and federal apprenticeship information.">
   <!-- Title -->
-  <header class="mb-12">
+  <header class="mb-7">
     <h1 class="font-serif text-4xl text-stone-900 mb-3">
       Apprenticeship Ratio Requirements
     </h1>
@@ -31,7 +33,7 @@ const statesWithoutReq = states.filter(s => !indexData.states[s]?.hasRequirement
   </header>
 
   <!-- Search -->
-  <section class="mb-16 relative">
+  <section class="mb-6 relative">
     <label for="search" class="block text-sm text-stone-500 mb-2">
       Search by state
     </label>
@@ -50,6 +52,8 @@ const statesWithoutReq = states.filter(s => !indexData.states[s]?.hasRequirement
     </div>
   </section>
 
+  <BidTools />
+
   <!-- States Grid -->
   <section id="states-section">
     <h2 class="font-serif text-2xl text-stone-900 mb-6">By State</h2>
@@ -57,7 +61,7 @@ const statesWithoutReq = states.filter(s => !indexData.states[s]?.hasRequirement
     {states.length > 0 ? (
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-4 gap-y-2">
         {states.map((code) => {
-          const hasReq = indexData.states[code]?.hasRequirement;
+          const hasReq = indexData.states[code]?.hasGuidance;
           return (
             <a
               href={`/state/${code.toLowerCase()}/`}
@@ -78,35 +82,13 @@ const statesWithoutReq = states.filter(s => !indexData.states[s]?.hasRequirement
     )}
 
     <div class="flex items-center gap-6 mt-4 text-xs text-stone-500">
-      <span class="flex items-center gap-1"><span class="inline-block shrink-0 w-2 h-2 rounded-full bg-green-600"></span> Has state requirement ({statesWithReq.length})</span>
-      <span class="flex items-center gap-1"><span class="inline-block shrink-0 w-2 h-2 rounded-full bg-stone-300"></span> No state requirement ({statesWithoutReq.length})</span>
+      <span class="flex items-center gap-1"><span class="inline-block shrink-0 w-2 h-2 rounded-full bg-green-600"></span> State guidance ({statesWithReq.length})</span>
+      <span class="flex items-center gap-1"><span class="inline-block shrink-0 w-2 h-2 rounded-full bg-stone-300"></span> Agency contacts ({statesWithoutReq.length})</span>
     </div>
   </section>
 
-  <!-- IRA Notice -->
-  <aside class="mt-12 p-6 bg-stone-100 rounded-lg">
-    <h3 class="font-serif text-lg text-stone-900 mb-2">Federal IRA Requirement</h3>
-    <p class="text-stone-700 text-sm leading-relaxed mb-2">
-      The Inflation Reduction Act requires <strong>15% apprentice labor hours</strong> on IRA/IIJA-funded
-      clean energy projects over $1 million. This applies <strong>nationwide</strong> regardless of state law.
-    </p>
-    <a href="https://www.irs.gov/credits-deductions/prevailing-wage-and-apprenticeship-requirements" class="text-sm text-stone-600 underline hover:text-stone-900" target="_blank" rel="noopener">
-      IRS guidance on prevailing wage and apprenticeship requirements
-    </a>
-  </aside>
-
-  <!-- About -->
-  <aside class="mt-16 pt-8 border-t border-stone-200 text-sm text-stone-600 max-w-xl leading-relaxed">
-    <p class="mb-4">
-      Many states require contractors on public works projects to employ apprentices
-      at specified ratios. Requirements vary by state and can include specific
-      apprentice-to-journeyman ratios or minimum utilization percentages.
-    </p>
-    <p>
-      This site compiles apprenticeship requirements from state statutes and
-      agency websites. Data is manually verified — see individual state pages for source links.
-    </p>
-  </aside>
+  <Federal />
+  <p class="mt-6 text-sm text-stone-600">The directory covers all 50 states and DC. Where a state rule is missing, use the agency contact to check the bid. Local and trade rules can still apply.</p>
 </Layout>
 
 <style>
@@ -140,7 +122,7 @@ const statesWithoutReq = states.filter(s => !indexData.states[s]?.hasRequirement
 
     const statusSpan = document.createElement('span');
     statusSpan.className = `text-xs ml-2 ${entry.hasReq ? 'text-green-700' : 'text-stone-400'}`;
-    statusSpan.textContent = entry.hasReq ? 'Has requirement' : 'No state requirement';
+    statusSpan.textContent = entry.hasReq ? 'State guidance' : 'Agency contacts';
 
     link.appendChild(textSpan);
     link.appendChild(statusSpan);
