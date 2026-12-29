@@ -44,6 +44,12 @@ for (const path of pages) {
   assert.equal((html.match(/rel="canonical"/g) || []).length, 1, url);
   assert.ok(html.includes('rel="canonical" href="' + url + '"'), url);
   assert.ok(html.includes('property="og:url" content="' + url + '"'), url);
+  const tags = [...html.matchAll(/googletagmanager\.com\/gtag\/js\?id=(G-[A-Z0-9]+)/g)];
+  assert.deepEqual(tags.map(match => match[1]), ['G-FZGJ6X1JS3'], url);
+  assert.ok(html.includes("gtag('config', 'G-FZGJ6X1JS3')"), url);
+  if (path === '/') {
+    assert.ok(html.includes('name="msvalidate.01" content="4ECBC283C9FA90615E5231477E5A03E0"'), url);
+  }
   assert.doesNotMatch(html, /noindex/i);
   assert.equal((html.match(/<h1\b/g) || []).length, 1, url);
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
