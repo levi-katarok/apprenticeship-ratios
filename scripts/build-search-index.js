@@ -40,7 +40,7 @@ function buildIndex() {
       hasRequirement: data.hasPublicWorksRequirement,
       agencyType: data.agencyType,
       ratioValue: data.requirement?.ratioValue || null,
-      url: `/state/${stateCode.toLowerCase()}`
+      url: `/state/${stateCode.toLowerCase()}/`
     });
   }
 
